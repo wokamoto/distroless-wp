@@ -15,7 +15,8 @@
 - Mailpit (`axllent/mailpit`)
 
 ## Key Paths
-- `.env`: default environment variables, ports, and image selectors
+- `.env.sample`: template for environment variables, ports, and image selectors (copy to `.env`)
+- `.env`: local environment settings (not tracked by git; create it from `.env.sample`)
 - `Makefile`: helper targets to build local/Fargate app images
 - `docker-compose.yml`: service definitions, mounts, and networking
 - `www/wp-config.php`: WordPress runtime configuration (mounted to `/var/www/html/wp/wp-config.php`)
@@ -47,19 +48,21 @@
 ```
 
 ## Local Development (Docker)
-1. Start (first run, or after Dockerfile/config changes): `docker compose up -d --build`
-2. Open:
+1. Create `.env` from the sample (first run only): `cp .env.sample .env`
+   - `.env` is listed in `.gitignore`; edit it for your environment (ports, passwords, auth salts) without committing it.
+2. Start (first run, or after Dockerfile/config changes): `docker compose up -d --build`
+3. Open:
    - `http://localhost:8080` (site)
    - `http://localhost:8080/wp/wp-admin` (WordPress admin)
    - `http://localhost:9080` (phpMyAdmin)
    - `http://localhost:19980` (Mailpit UI)
-3. Stop: `docker compose stop`
+4. Stop: `docker compose stop`
 
 To reset persistent named volumes (`dbdata`, `mailpitdata`):
 - `docker compose down -v`
 - `docker compose up -d --build`
 
-Default ports in `.env`:
+Default ports in `.env.sample`:
 - HTTP: `HOST_MACHINE_UNSECURE_HOST_PORT=8080`
 - HTTPS: `HOST_MACHINE_SECURE_HOST_PORT=8443`
 - phpMyAdmin HTTP/HTTPS: `HOST_MACHINE_PMA_PORT=9080`, `HOST_MACHINE_PMA_SECURE_PORT=9443`
