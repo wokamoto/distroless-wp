@@ -15,7 +15,8 @@
 - Mailpit（`axllent/mailpit`）
 
 ## 主要パス
-- `.env`: 既定の環境変数、ポート、イメージ選択を定義します。
+- `.env.sample`: 環境変数、ポート、イメージ選択のテンプレートです（`.env` にコピーして使います）。
+- `.env`: ローカル環境用の設定です（git 管理対象外。`.env.sample` から作成します）。
 - `Makefile`: local/Fargate 向けアプリイメージのビルド補助ターゲットです。
 - `docker-compose.yml`: サービス定義、マウント、ネットワークを定義します。
 - `www/wp-config.php`: WordPress 実行時設定です（`/var/www/html/wp/wp-config.php` にマウントされます）。
@@ -47,19 +48,21 @@
 ```
 
 ## ローカル開発（Docker）
-1. 起動します（初回、または Dockerfile/設定変更後）: `docker compose up -d --build`
-2. アクセス:
+1. サンプルから `.env` を作成します（初回のみ）: `cp .env.sample .env`
+   - `.env` は `.gitignore` に含まれています。ポート、パスワード、認証 Salt などは環境に合わせて編集し、コミットしないでください。
+2. 起動します（初回、または Dockerfile/設定変更後）: `docker compose up -d --build`
+3. アクセス:
    - `http://localhost:8080`（サイト）
    - `http://localhost:8080/wp/wp-admin`（WordPress 管理画面）
    - `http://localhost:9080`（phpMyAdmin）
    - `http://localhost:19980`（Mailpit UI）
-3. 停止します: `docker compose stop`
+4. 停止します: `docker compose stop`
 
 永続 named volume（`dbdata`、`mailpitdata`）を初期化する場合は次を実行します。
 - `docker compose down -v`
 - `docker compose up -d --build`
 
-`.env` の既定ポートは次のとおりです。
+`.env.sample` の既定ポートは次のとおりです。
 - HTTP: `HOST_MACHINE_UNSECURE_HOST_PORT=8080`
 - HTTPS: `HOST_MACHINE_SECURE_HOST_PORT=8443`
 - phpMyAdmin HTTP/HTTPS: `HOST_MACHINE_PMA_PORT=9080`、`HOST_MACHINE_PMA_SECURE_PORT=9443`
